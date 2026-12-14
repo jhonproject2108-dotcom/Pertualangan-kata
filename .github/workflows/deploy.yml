@@ -26,10 +26,11 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
+          cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Typecheck project
         run: npm run lint
@@ -42,9 +43,23 @@ jobs:
           node -e '
             const fs = require("fs");
             const path = require("path");
+            if (!fs.existsSync("dist")) throw new Error("dist folder was not created");
+            if (!fs.existsSync("dist/index.html")) throw new Error("dist/index.html is missing");
+            if (!fs.existsSync("dist/favicon.svg")) throw new Error("dist/favicon.svg is missing");
+            if (!fs.existsSync("dist/.nojekyll")) throw new Error("dist/.nojekyll is missing");
             const html = fs.readFileSync("dist/index.html", "utf8");
+            if (html.includes("/src/main.tsx")) {
+              throw new Error("dist/index.html still references raw /src/main.tsx");
+            }
             const refs = [...html.matchAll(/(?:src|href)="(\/Petualangan-kata\/[^"]+)"/g)].map(m => m[1]);
-            if (refs.length === 0) throw new Error("No /Petualangan-kata/ asset references found in dist/index.html");
+            if (refs.length === 0) {
+              throw new Error("No /Petualangan-kata/ asset references found in dist/index.html");
+            }
+            const jsFound = refs.some(r => r.endsWith(".js"));
+            const cssFound = refs.some(r => r.endsWith(".css"));
+            if (!jsFound || !cssFound) {
+              throw new Error("Expected both JS and CSS references in dist/index.html");
+            }
             for (const ref of refs) {
               const rel = ref.replace(/^\/Petualangan-kata\//, "");
               const full = path.join("dist", rel);
