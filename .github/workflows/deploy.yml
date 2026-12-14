@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - master
   workflow_dispatch:
 
 permissions:
@@ -26,7 +27,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'npm'
 
       - name: Install dependencies
         run: npm install
@@ -36,6 +36,24 @@ jobs:
 
       - name: Build production bundle
         run: npm run build
+
+      - name: Verify built dist assets
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const html = fs.readFileSync("dist/index.html", "utf8");
+            const refs = [...html.matchAll(/(?:src|href)="(\/Petualangan-kata\/[^"]+)"/g)].map(m => m[1]);
+            if (refs.length === 0) throw new Error("No /Petualangan-kata/ asset references found in dist/index.html");
+            for (const ref of refs) {
+              const rel = ref.replace(/^\/Petualangan-kata\//, "");
+              const full = path.join("dist", rel);
+              if (!fs.existsSync(full)) {
+                throw new Error("Missing built asset: " + full + " (referenced as " + ref + ")");
+              }
+              console.log("Verified:", full);
+            }
+          '
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
