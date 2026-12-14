@@ -35,6 +35,8 @@ jobs:
         run: npm run lint
 
       - name: Build production bundle
+        env:
+          NODE_ENV: production
         run: npm run build
 
       - name: Verify built dist assets
