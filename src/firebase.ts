@@ -5,14 +5,14 @@ import { getDatabase } from 'firebase/database';
 import { getFirestore } from 'firebase/firestore';
 
 export const firebaseConfig = {
-  apiKey: 'AIzaSyBlfj08FssCGG5Lk9kc5tT0ilnSkuRmOPI',
-  authDomain: 'jelajah-kata-9c8f2.firebaseapp.com',
-  databaseURL: 'https://jelajah-kata-9c8f2-default-rtdb.firebaseio.com',
-  projectId: 'jelajah-kata-9c8f2',
-  storageBucket: 'jelajah-kata-9c8f2.firebasestorage.app',
-  messagingSenderId: '1097560725351',
-  appId: '1:1097560725351:web:dff4a86f4795bf834881c2',
-  measurementId: 'G-96JCBGCHKD',
+  apiKey: 'AIzaSyD-f0HJdD58IFUh18Puh8zIkT6xIjP9CAQ',
+  authDomain: 'petualangan-kata-c814e.firebaseapp.com',
+  databaseURL: 'https://petualangan-kata-c814e-default-rtdb.firebaseio.com',
+  projectId: 'petualangan-kata-c814e',
+  storageBucket: 'petualangan-kata-c814e.firebasestorage.app',
+  messagingSenderId: '713821088461',
+  appId: '1:713821088461:web:c6eb8e1f217979ff655784',
+  measurementId: 'G-FM72HN8CJX',
 };
 
 export const app = initializeApp(firebaseConfig);

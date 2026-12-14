@@ -15,6 +15,7 @@ import {
   UserPlus,
   X,
 } from 'lucide-react';
+import { firebaseConfig } from '../firebase';
 import { PageId, StudentRecord } from '../types';
 import { playClickSound } from '../utils/sound';
 
@@ -248,7 +249,7 @@ export const TeacherDashboardPage: React.FC<TeacherDashboardPageProps> = ({
             <span className="text-slate-300 mx-2" aria-hidden="true">·</span>
             <span>
               {firebaseSyncStatus === 'synced'
-                ? 'Tersinkron ke Firebase (jelajah-kata-9c8f2)'
+                ? `Tersinkron ke Firebase (${firebaseConfig.projectId})`
                 : 'Mode Lokal + Siap Sinkronisasi'}
             </span>
           </p>

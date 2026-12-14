@@ -15,7 +15,7 @@ import {
   User,
   UserPlus,
 } from 'lucide-react';
-import { auth, googleProvider } from '../firebase';
+import { auth, firebaseConfig, googleProvider } from '../firebase';
 import { MINECRAFT_LIBRARY_BG } from '../data/learningData';
 
 interface TeacherAuthGateProps {
@@ -37,7 +37,7 @@ function formatAuthError(code: string): string {
     case 'auth/weak-password':
       return 'Kata sandi minimal harus terdiri dari 6 karakter.';
     case 'auth/operation-not-allowed':
-      return 'Metode login ini belum diaktifkan di Firebase Console (jelajah-kata-9c8f2 > Authentication > Sign-in method).';
+      return `Metode login ini belum diaktifkan di Firebase Console (${firebaseConfig.projectId} > Authentication > Sign-in method).`;
     case 'auth/unauthorized-domain':
       return 'Domain pratinjau ini belum ditambahkan ke Authorized Domains di Firebase Console (Authentication > Settings > Authorized domains).';
     case 'auth/popup-closed-by-user':
