@@ -37,7 +37,9 @@ jobs:
       - name: Build production bundle
         env:
           NODE_ENV: production
-        run: npm run build
+        run: |
+          npm run build
+          cp dist/index.html dist/404.html
 
       - name: Verify built dist assets
         run: |
@@ -46,6 +48,7 @@ jobs:
             const path = require("path");
             if (!fs.existsSync("dist")) throw new Error("dist folder was not created");
             if (!fs.existsSync("dist/index.html")) throw new Error("dist/index.html is missing");
+            if (!fs.existsSync("dist/404.html")) throw new Error("dist/404.html is missing");
             if (!fs.existsSync("dist/favicon.svg")) throw new Error("dist/favicon.svg is missing");
             if (!fs.existsSync("dist/.nojekyll")) throw new Error("dist/.nojekyll is missing");
             const html = fs.readFileSync("dist/index.html", "utf8");
