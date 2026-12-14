@@ -37,6 +37,7 @@ jobs:
       - name: Build production bundle
         env:
           NODE_ENV: production
+          VITE_BASE_PATH: /Petualangan-kata/
         run: |
           npm run build
           cp dist/index.html dist/404.html

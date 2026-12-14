@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 export default defineConfig(({command, isPreview}) => {
   const base =
     process.env.VITE_BASE_PATH ||
-    (command === 'build' || isPreview ? '/Petualangan-kata/' : '/');
+    (command === 'build' || isPreview ? './' : '/');
 
   return {
     base,

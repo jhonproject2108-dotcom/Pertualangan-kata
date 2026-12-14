@@ -89,7 +89,7 @@ export const DeveloperPage: React.FC<DeveloperPageProps> = ({
         <div className="relative h-36 sm:h-44 overflow-hidden">
           <img
             src={MINECRAFT_SKY_VILLAGE_BG}
-            alt="Latar dunia belajar Kata Kita"
+            alt="Latar dunia belajar Petualangan Kata"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"
           />
@@ -102,7 +102,7 @@ export const DeveloperPage: React.FC<DeveloperPageProps> = ({
               LAMAN PENGEMBANG WEBSITE
             </p>
             <h1 className="font-display text-2xl sm:text-4xl font-extrabold mt-0.5">
-              Kata Kita — Kelas 3 MI
+              Petualangan Kata — Kelas 3 MI
             </h1>
           </div>
         </div>
