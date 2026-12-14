@@ -4,27 +4,16 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({command, isPreview}) => {
+  const base =
+    process.env.VITE_BASE_PATH ||
+    (command === 'build' || isPreview ? '/Petualangan-kata/' : '/');
+
   return {
-    base: '/kata-kita/',
+    base,
     plugins: [
       react(),
       tailwindcss(),
-      // Ensures local dev server root "/" seamlessly opens "/kata-kita/" during preview
-      {
-        name: 'dev-root-redirect',
-        apply: 'serve',
-        configureServer(server) {
-          server.middlewares.use((req, res, next) => {
-            if (req.url === '/' || req.url === '') {
-              res.writeHead(302, {Location: '/kata-kita/'});
-              res.end();
-              return;
-            }
-            next();
-          });
-        },
-      },
       // Copies src/assets into dist/ so any direct asset paths still resolve in production builds.
       {
         name: 'copy-unbundled-src-assets',
@@ -33,8 +22,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -44,7 +33,7 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {
